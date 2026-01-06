@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Form Validation Example</title>
+  </head>
+  <body>
+    <h2>Simple Form</h2>
+
+    <form id="form">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="errorMsg" style="color: darkred"></p>
+
+    <script>
+      const form = document.getElementById("form");
+      const usernameInput = document.getElementById("username");
+      const errorMsg = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (usernameInput.value.trim() === "") {
+          errorMsg.textContent = "Error: Username cannot be empty!";
+        } else {
+          errorMsg.textContent = "";
+          alert("Form submitted successfully!");
+          form.reset();
+        }
+      });
+    </script>
+  </body>
+</html>

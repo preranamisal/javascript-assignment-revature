@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSON.stringify()</title>
+</head>
+<body>
+
+<script>
+  let user = {
+    username: "admin",
+    role: "manager"
+  };
+
+  let userString = JSON.stringify(user);
+  localStorage.setItem("userDetails", userString);
+
+  console.log(localStorage.getItem("userDetails"));
+</script>
+
+</body>
+</html>

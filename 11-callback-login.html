@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Callback Function – Login Validation</title>
+</head>
+<body>
+
+<h2>Login Validation using Callback</h2>
+
+<script>
+  
+  function checkCredentials(username, password, callback) {
+    if (username === "admin" && password === "1234") {
+      callback(true); 
+    } else {
+      callback(false); 
+    }
+  }
+
+  
+  function handleLoginResult(isValid) {
+    if (isValid) {
+      console.log("Login successful. Redirecting to dashboard...");
+    } else {
+      console.log("Invalid credentials. Access denied.");
+    }
+  }
+
+ 
+  checkCredentials("admin", "1234", handleLoginResult);
+</script>
+
+</body>
+</html>

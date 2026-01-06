@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Async/Await Fetch Example</title>
+  </head>
+  <body>
+    <h2>Async/Await Fetch Example</h2>
+    <p>Check the console to see the fetched data.</p>
+
+    <script>
+      const url = "https://jsonplaceholder.typicode.com/users";
+
+      async function getData() {
+        try {
+          const res = await fetch(url);
+          const data = await res.json();
+          console.log(data);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      getData();
+    </script>
+  </body>
+</html>

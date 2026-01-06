@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>reduce()</title>
+</head>
+<body>
+
+<script>
+  let cart = [
+    { price: 50000 },
+    { price: 500 }
+  ];
+
+  let total = cart.reduce((sum, item) =>
+   {
+    return sum + item.price
+}, 0);
+
+  console.log("Total:", total);
+</script>
+
+</body>
+</html>

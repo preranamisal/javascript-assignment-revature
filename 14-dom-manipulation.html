@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dynamic List – Updated Version</title>
+  </head>
+  <body>
+    <h2>Dynamic List</h2>
+    <ul id="taskList">
+      <li>Sample Item 1</li>
+      <li>Sample Item 2</li>
+    </ul>
+
+    <button id="addItemBtn">Add Another Item</button>
+
+    <script>
+      const addButton = document.getElementById("addItemBtn");
+      const list = document.getElementById("taskList");
+
+      addButton.addEventListener("click", function () {
+        const newItem = document.createElement("li");
+        const totalItems = list.getElementsByTagName("li").length + 1;
+        newItem.textContent = "Sample Item " + totalItems;
+        list.appendChild(newItem);
+      });
+    </script>
+  </body>
+</html>

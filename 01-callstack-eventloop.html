@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Call Stack & Event Loop</title>
+</head>
+<body>
+
+<h2>Call Stack & Event Loop</h2>
+
+<p>
+When a button is clicked, JavaScript first executes synchronous code using the Call Stack.
+Asynchronous operations like setTimeout are sent to Web APIs.
+After execution, their callbacks move to the Callback Queue.
+The Event Loop checks if the Call Stack is empty and then pushes callbacks into it.
+</p>
+
+<button onclick="runExample()">Run Example</button>
+
+<script>
+function runExample() {
+    console.log("Start");
+
+    setTimeout(function () {
+        console.log("Async Task");
+    }, 0);
+
+    console.log("End");
+}
+</script>
+
+<p>
+<b>Execution Order:</b><br>
+1. "Start" is logged (Call Stack)<br>
+2. "End" is logged (Call Stack)<br>
+3. "Async Task" is logged (Callback Queue → Event Loop)
+</p>
+
+</body>
+</html>
+
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Async Task");
+}, 0);
+
+console.log("End");

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Callback Queue</title>
+</head>
+<body>
+
+<h2>Callback Queue Explanation</h2>
+
+<p>
+Even when setTimeout has a delay of 0 milliseconds, the callback does not run immediately.
+It waits in the Callback Queue until the Call Stack is empty.
+</p>
+
+<script>
+console.log("Main Content Loaded");
+
+setTimeout(function () {
+    console.log("Advertisement Loaded");
+}, 0);
+
+console.log("Page Rendering Completed");
+</script>
+
+<p>
+<b>Explanation:</b><br>
+JavaScript executes synchronous code first.
+The setTimeout callback waits in the Callback Queue.
+The Event Loop executes it only after the Call Stack is empty.
+</p>
+
+</body>
+</html>
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Callback Hell – Payment Processing</title>
+</head>
+<body>
+
+<h2>Payment Processing Flow (Check Console for Logs)</h2>
+
+<script>
+ 
+  function validateUser(user, callback) {
+    console.log("Validating user...");
+    setTimeout(() => {
+      if (user === "validUser") {
+        console.log("User validated.");
+        callback(null, user); 
+      } else {
+        callback("Invalid user!");
+      }
+    }, 1000);
+  }
+
+  
+  function processPayment(user, callback) {
+    console.log("Processing payment for", user);
+    setTimeout(() => {
+      const paymentSuccess = true; 
+      if (paymentSuccess) {
+        console.log("Payment processed.");
+        callback(null, "PaymentID123");
+      } else {
+        callback("Payment failed!");
+      }
+    }, 1000);
+  }
+
+  
+  function generateInvoice(paymentID, callback) {
+    console.log("Generating invoice for", paymentID);
+    setTimeout(() => {
+      callback(null, "Invoice#456");
+    }, 1000);
+  }
+
+  
+  validateUser("validUser", function(err, user) {
+    if (err) {
+      console.log(err);
+    } else {
+      processPayment(user, function(err, paymentID) {
+        if (err) {
+          console.log(err);
+        } else {
+          generateInvoice(paymentID, function(err, invoice) {
+            if (err) {
+              console.log(err);
+            } else {
+              console.log("Invoice generated:", invoice);
+              console.log("Payment flow completed successfully!");
+            }
+          });
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

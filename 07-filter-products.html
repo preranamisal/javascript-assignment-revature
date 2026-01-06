@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>filter()</title>
+</head>
+<body>
+
+<script>
+  let products = [
+    { name: "Laptop", inStock: true },
+    { name: "Phone", inStock: false }
+  ];
+
+  let available = products.filter(p => p.inStock==true);
+
+  console.log(available);
+</script>
+
+</body>
+</html>
